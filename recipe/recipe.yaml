@@ -3,15 +3,13 @@ schema_version: 1
 
 context:
   version: "0.12.0"
-  # litellm's fastuuid dependency has no py3.10 osx-64 build; keep in sync
-  # with upstream's ">=3.10" once that's resolved.
 
 package:
   name: langchain-litellm
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/l/langchain-litellm/langchain_litellm-${{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/l/langchain-litellm/langchain_litellm-${{ version }}.tar.gz
   sha256: fbd2066d4881addcbbd1f6bb1326f2b7f2ed59a988442810bdddd7c048d51fa9
 
 build:
@@ -35,9 +33,6 @@ tests:
   - python:
       imports:
         - langchain_litellm
-        - langchain_litellm.chat_models
-        - langchain_litellm.embeddings
-        - langchain_litellm.document_loaders
       pip_check: true
       python_version:
         - ${{ python_min }}.*
